@@ -1,0 +1,161 @@
+@font-face {
+  font-family: "Acme";
+  src: url("../fonts/acme-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Architects Daughter";
+  src: url("../fonts/architects-daughter-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Couleurs (palette par défaut : bleu). Les noms sont gardés pour ne rien casser. */
+  --bleu: #588EDA;         /* fond principal */
+  --beige: #FEFDEC;        /* couleur claire : blocs, texte sur fond */
+  --bleu-clair: #CDE0FA;   /* teinte secondaire (dossier Compétences) */
+  --ombre-titre: #3A68B0;  /* ombre décorative du titre « Mes Projets » */
+  --texte: var(--bleu);    /* texte sur les zones claires */
+
+  /* Polices */
+  --font-titre: "Acme", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-texte: "Architects Daughter", "Comic Sans MS", cursive;
+
+  /* Tailles (fluides) */
+  --fs-base: 1.125rem; /* 18px : confort de lecture pour une police manuscrite */
+  --fs-petit: 1rem;
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --fs-h1: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+
+  /* Espacements */
+  --espace-xs: 0.5rem;
+  --espace-s: 1rem;
+  --espace-m: 1.5rem;
+  --espace-l: 2.5rem;
+  --espace-xl: 4rem;
+
+  /* Formes */
+  --rayon: 1.5rem;
+  --rayon-pilule: 999px;
+  --largeur-max: 80rem;
+}
+
+/* ===== Palettes alternatives (easter egg) ===== */
+html[data-palette="avocado"] {
+  --bleu: #87ad41;
+  --beige: #FFF8B9;
+  --bleu-clair: #c2db93;
+  --ombre-titre: #192501;
+}
+html[data-palette="cookies"] {
+  --bleu: #79503c;
+  --beige: #F2E6B3;
+  --bleu-clair: #d4a28b;
+  --ombre-titre: #25160f;
+}
+
+/* Changement de palette : simple fondu */
+.palette-fondu,
+.palette-fondu *,
+.palette-fondu *::before,
+.palette-fondu *::after {
+  transition: background-color 0.45s ease, color 0.45s ease,
+              border-color 0.45s ease, box-shadow 0.45s ease !important;
+}
+
+/* Palette mémorisée : on masque les illustrations le temps de charger leur variante */
+.palette-demarrage img[data-variante] { visibility: hidden; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bleu);
+  color: var(--beige);
+  font-family: var(--font-texte);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-titre);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 var(--espace-s);
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* Zones claires : fond beige, texte bleu */
+.fond-clair { background: var(--beige); color: var(--texte); }
+
+/* Focus clavier visible */
+:focus-visible { outline: 3px solid var(--beige); outline-offset: 3px; }
+.fond-clair :focus-visible { outline-color: var(--bleu); }
+
+/* Bouton pilule "pressable" */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.75rem;
+  color: var(--bleu);
+  font-family: var(--font-titre);
+  font-size: 1.25rem;
+  background: var(--beige);
+  border: 2px solid var(--bleu);
+  border-radius: var(--rayon-pilule);
+  box-shadow: 0 4px 0 var(--bleu);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.bouton:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--bleu); }
+.bouton:active { transform: translateY(4px); box-shadow: 0 0 0 var(--bleu); }
+
+/* Grand bouton d'appel à l'action (héros) */
+.bouton--grand {
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.75rem 2.25rem;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+}
+.bouton--grand::after { /* chevron vers le bas */
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: translateY(-0.15em) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+.bouton--grand:hover::after { transform: translateY(0.1em) rotate(45deg); }
+
+/* Texte réservé aux lecteurs d'écran */
+.visuellement-cache {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Respect du réglage "réduire les animations" */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

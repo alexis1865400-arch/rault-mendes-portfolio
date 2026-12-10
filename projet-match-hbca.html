@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Affiches Match HBCA Séniores | Rault--Mendes, graphic designer</title>
+  <meta name="description"
+    content="Conception des affiches du match de reprise de l'équipe séniore du HBCA par Alexis Rault--Mendes, graphic designer.">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var p = localStorage.getItem("palette");
+        if (p === "avocado" || p === "cookies") {
+          document.documentElement.dataset.palette = p;
+          document.documentElement.classList.add("palette-demarrage");
+        }
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/composants.css">
+  <link rel="stylesheet" href="css/projets.css">
+  <link rel="stylesheet" href="css/projet.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/carrousel.js" defer></script>
+  <script src="js/lightbox.js" defer></script>
+  <script src="js/apparition.js" defer></script>
+  <script src="js/palette.js" defer></script>
+</head>
+
+
+<body id="haut">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="header fond-clair">
+    <a class="header__logo" href="index.html" aria-label="Accueil, Rault--Mendes graphic designer">
+      <img src="img/logo-site.svg" data-variante="img/logo-site-{palette}.svg" data-variante="img/logo-site-{palette}.svg" alt="" width="48" height="48">
+    </a>
+
+    <button class="bouton header__burger" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span class="visuellement-cache">Menu</span>
+      <span class="burger-barres" aria-hidden="true"></span>
+    </button>
+
+    <nav id="menu-principal" class="header__nav" aria-label="Navigation principale">
+      <ul>
+        <!-- Sur chaque page, mets aria-current="page" sur le lien de la page active -->
+        <li><a class="bouton bouton--petit" href="projets.html">Mes Projets</a></li>
+        <li><a class="bouton bouton--petit" href="contact.html">Me Contacter</a></li>
+        <li><a class="bouton bouton--petit" href="cv.html">Mon CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+
+    <div class="projet-retour">
+      <a class="bouton" href="projets.html">Retour aux projets</a>
+    </div>
+
+    <!-- ===== En-tête du projet ===== -->
+    <section class="projet-hero" aria-labelledby="titre-projet">
+      <div>
+        <h1 id="titre-projet">Affiches Match HBCA Séniores</h1>
+        <p class="projet-hero__type">Projet pro - Affiches</p>
+        <ul class="etiquettes" aria-label="Informations sur le projet">
+          <li>2026</li>
+          <li>Photoshop</li>
+          <li>Graphisme - Communication</li>
+        </ul>
+      </div>
+      <img class="projet-hero__visuel" src="img/projets/projet-match-hbca-couverture.jpg"
+        alt="Affiche du match de reprise de l'équipe séniore du HBCA" width="600" height="800">
+    </section>
+
+    <!-- ===== Le projet / Objectifs ===== -->
+    <section class="bande fond-clair projet-texte" aria-label="Contexte et objectifs">
+      <div>
+        <h2>Le projet</h2>
+        <p>Présente le contexte : pour qui, pourquoi et dans quel cadre (projet personnel, client, école). Explique en
+          quelques lignes ce que tu devais produire et ce qui rendait le sujet intéressant.</p>
+      </div>
+      <div>
+        <h2>Objectifs</h2>
+        <ul>
+          <li>Objectif principal du projet</li>
+          <li>Contraintes : format, délai</li>
+          <li>Public visé et message à faire passer</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Visuels finaux ===== -->
+    <section class="bande" aria-labelledby="titre-visuels">
+      <h2 id="titre-visuels">Visuels finaux</h2>
+      <p>Les visuels finaux, tels qu'ils ont été livrés, avec leurs déclinaisons.</p>
+      <ul class="grille-visuels">
+        <li><img src="img/projets/projet-match-hbca-visuel-01.jpg" alt="Affiche du match, version 1" width="300"
+            height="400" loading="lazy"></li>
+        <li><img src="img/projets/projet-match-hbca-visuel-02.jpg" alt="Affiche du match, version 2" width="300"
+            height="400" loading="lazy"></li>
+        <li><img src="img/projets/projet-match-hbca-visuel-03.jpg" alt="Affiche du match, version 3" width="300"
+            height="400" loading="lazy"></li>
+        <li><img src="img/projets/projet-match-hbca-visuel-04.jpg" alt="Affiche du match, version 4" width="300"
+            height="400" loading="lazy"></li>
+      </ul>
+    </section>
+
+    <!-- ===== OPTIONNEL : projet web, site navigable (supprime ce bloc sinon) 
+    <section class="bande fond-clair" aria-labelledby="titre-site">
+      <h2 id="titre-site">Le site en ligne</h2>
+      <div class="cadre-site">
+        <div class="cadre-site__barre" aria-hidden="true"><span></span><span></span><span></span></div>
+        <iframe src="https://adresse-du-site.fr" title="Aperçu navigable du site" loading="lazy"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      </div>
+      <p><a class="bouton" href="https://adresse-du-site.fr" target="_blank" rel="noopener">Ouvrir le site dans un
+          nouvel onglet</a></p>
+    </section>
+    ===== -->
+
+    <!-- ===== Mockups (supprime la section si le projet n'en a pas) ===== -->
+    <section class="carrousel carrousel--mockups fond-clair" aria-labelledby="titre-mockups">
+      <div class="carrousel__entete">
+        <div>
+          <h2 id="titre-mockups">Mises en situation (mockups)</h2>
+          <p>Le visuel en situation réelle : support, contexte, rendu.</p>
+        </div>
+        <div class="carrousel__fleches"></div>
+      </div>
+      <ul class="carrousel__liste" id="liste-mockups">
+        <li class="carte-projet"><img class="carte-projet__visuel" src="img/projets/projet-match-hbca-mockup-01.jpg"
+            alt="Affiche en situation, mockup 1" width="640" height="480" loading="lazy"></li>
+        <li class="carte-projet"><img class="carte-projet__visuel" src="img/projets/projet-match-hbca-mockup-02.jpg"
+            alt="Affiche en situation, mockup 2" width="640" height="480" loading="lazy"></li>
+        <li class="carte-projet"><img class="carte-projet__visuel" src="img/projets/projet-match-hbca-mockup-03.jpg"
+            alt="Affiche en situation, mockup 3" width="640" height="480" loading="lazy"></li>
+      </ul>
+    </section>
+
+    <!-- ===== Démarche ===== -->
+    <section class="bande fond-clair projet-suite" aria-labelledby="titre-demarche">
+      <h2 id="titre-demarche">Démarche</h2>
+      <ol class="etapes">
+        <li class="etape">
+          <h3>Analyse du brief</h3>
+          <p>Ce que tu as compris de la demande, les mots-clés et les contraintes.</p>
+        </li>
+        <li class="etape">
+          <h3>Recherches</h3>
+          <p>Références, exemples existants, pistes explorées.</p>
+        </li>
+        <li class="etape">
+          <h3>Croquis et pistes</h3>
+          <p>Premiers jets, comparaison des idées, choix de la direction.</p>
+        </li>
+        <li class="etape">
+          <h3>Finalisation</h3>
+          <p>Mise au propre, déclinaisons et livrables.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== Détails / Bilan ===== -->
+    <section class="bande fond-clair projet-suite projet-details" aria-label="Détails et bilan">
+      <div>
+        <h2>Détails</h2>
+        <ul class="pastilles">
+          <li><span class="pastille" style="--couleur:#FED7EF"></span><span>#FED7EF</span></li>
+          <li><span class="pastille" style="--couleur:#0604E4"></span><span>#0604E4</span></li>
+        </ul>
+        <p>Typographie 1 : …</p>
+        <p>Typographie 2 : …</p>
+      </div>
+      <div>
+        <h2>Bilan</h2>
+        <ul>
+          <li>Ce que j'ai appris : compétences ou méthode nouvelle.</li>
+          <li>Ce qui a bien fonctionné : point fort du projet.</li>
+          <li>Ce que je ferais autrement : piste d'amélioration.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Projet précédent / suivant ===== -->
+    <nav class="projet-nav" aria-label="Navigation entre les projets">
+      <a class="bouton" href="projet-vide-grenier.html">Projet précédent</a>
+      <a class="bouton" href="projet-fete-de-mont.html">Projet suivant</a>
+    </nav>
+
+  </main>
+
+  <aside class="bandeau fond-clair" aria-label="Disponibilité">
+    <p class="bandeau__texte">Je cherche un stage ou une alternance</p>
+    <div class="bandeau__actions">
+      <a class="bouton bouton--petit" href="contact.html">Me Contacter</a>
+      <a class="bouton bouton--petit" href="cv.html">Mon CV</a>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="footer__carte fond-clair">
+      <div class="footer__haut">
+        <img class="footer__logo" src="img/logo-site.svg" data-variante="img/logo-site-{palette}.svg" alt="" width="80" height="80">
+
+        <nav aria-label="Navigation du pied de page">
+          <h2 class="footer__titre">Navigation</h2>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="projets.html">Mes Projets</a></li>
+            <li><a href="contact.html">Me Contacter</a></li>
+            <li><a href="cv.html">Mon CV</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="footer__titre">Contact</h2>
+          <ul>
+            <!-- À COMPLÉTER : remplace les # par tes vrais liens -->
+            <li>LinkedIn : <a href="#">Alexis Rault--Mendes</a></li>
+            <li>Instagram : <a href="#">@imaginbrand</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bas">
+        <a href="mentions-legales.html">Mentions légales</a>
+
+        <div class="nuancier" role="group" aria-label="Changer la palette de couleurs du site">
+          <button class="nuancier__pastille" type="button" data-palette="bleu" aria-pressed="true"
+            aria-label="Palette bleue" title="Palette bleue"></button>
+          <button class="nuancier__pastille" type="button" data-palette="avocado" aria-pressed="false"
+            aria-label="Palette avocado" title="Palette avocado"></button>
+          <button class="nuancier__pastille" type="button" data-palette="cookies" aria-pressed="false"
+            aria-label="Palette rouge cookies" title="Palette rouge cookies"></button>
+        </div>
+
+        <a href="#haut">Retour en haut</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

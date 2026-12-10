@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mon CV | Rault--Mendes, graphic designer</title>
+    <meta name="description"
+        content="Consultez et téléchargez le CV d'Alexis Rault--Mendes, étudiant en BUT MMI à Tarbes, en recherche de stage ou d'alternance en graphisme et web.">
+    <script>
+        (function () {
+            document.documentElement.classList.add("js");
+            try {
+                var p = localStorage.getItem("palette");
+                if (p === "avocado" || p === "cookies") {
+                    document.documentElement.dataset.palette = p;
+                    document.documentElement.classList.add("palette-demarrage");
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/composants.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <script src="js/menu.js" defer></script>
+    <script src="js/apparition.js" defer></script>
+    <script src="js/palette.js" defer></script>
+</head>
+
+
+<body id="haut">
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+    <header class="header fond-clair">
+        <a class="header__logo" href="index.html" aria-label="Accueil, Rault--Mendes graphic designer">
+            <img src="img/logo-site.svg" data-variante="img/logo-site-{palette}.svg"
+                data-variante="img/logo-site-{palette}.svg" alt="" width="48" height="48">
+
+            <button class="bouton header__burger" type="button" aria-expanded="false" aria-controls="menu-principal">
+                <span class="visuellement-cache">Menu</span>
+                <span class="burger-barres" aria-hidden="true"></span>
+            </button>
+
+            <nav id="menu-principal" class="header__nav" aria-label="Navigation principale">
+                <ul>
+                    <!-- Sur chaque page, mets aria-current="page" sur le lien de la page active -->
+                    <li><a class="bouton bouton--petit" href="projets.html">Mes Projets</a></li>
+                    <li><a class="bouton bouton--petit" href="contact.html">Me Contacter</a></li>
+                    <li><a class="bouton bouton--petit" href="cv.html" aria-current="page">Mon CV</a></li>
+                </ul>
+            </nav>
+    </header>
+
+    <main id="contenu">
+        <h1 class="visuellement-cache">Mon CV</h1>
+
+        <figure class="cv-apercu">
+            <img src="img/cv/cv-apercu.jpg"
+                alt="Aperçu du CV d'Alexis Rault--Mendes, étudiant en BUT MMI : formation, qualités, expériences et compétences. Le CV complet est téléchargeable en PDF ci-dessous."
+                width="1240" height="1754">
+        </figure>
+
+        <div class="cv-actions">
+            <a class="bouton" href="img/cv/cv-alexis-couleurs.pdf" download>Télécharger mon CV couleurs</a>
+            <a class="bouton" href="img/cv/cv-alexis-eco.pdf" download>Télécharger mon CV éco-friendly</a>
+        </div>
+    </main>
+
+    <aside class="bandeau fond-clair" aria-label="Disponibilité">
+        <p class="bandeau__texte">Je cherche un stage ou une alternance</p>
+        <div class="bandeau__actions">
+            <a class="bouton bouton--petit" href="contact.html">Me Contacter</a>
+            <a class="bouton bouton--petit" href="cv.html">Mon CV</a>
+        </div>
+    </aside>
+
+    <footer class="footer">
+        <div class="footer__carte fond-clair">
+            <div class="footer__haut">
+                <img class="footer__logo" src="img/logo-site.svg" data-variante="img/logo-site-{palette}.svg" alt=""
+                    width="80" height="80">
+
+                <nav aria-label="Navigation du pied de page">
+                    <h2 class="footer__titre">Navigation</h2>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="projets.html">Mes Projets</a></li>
+                        <li><a href="contact.html">Me Contacter</a></li>
+                        <li><a href="cv.html">Mon CV</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h2 class="footer__titre">Contact</h2>
+                    <ul>
+                        <!-- À COMPLÉTER : remplace les # par tes vrais liens -->
+                        <li>LinkedIn : <a href="#">Alexis Rault--Mendes</a></li>
+                        <li>Instagram : <a href="#">@imaginbrand</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bas">
+                <a href="mentions-legales.html">Mentions légales</a>
+
+                <div class="nuancier" role="group" aria-label="Changer la palette de couleurs du site">
+                    <button class="nuancier__pastille" type="button" data-palette="bleu" aria-pressed="true"
+                        aria-label="Palette bleue" title="Palette bleue"></button>
+                    <button class="nuancier__pastille" type="button" data-palette="avocado" aria-pressed="false"
+                        aria-label="Palette avocado" title="Palette avocado"></button>
+                    <button class="nuancier__pastille" type="button" data-palette="cookies" aria-pressed="false"
+                        aria-label="Palette rouge cookies" title="Palette rouge cookies"></button>
+                </div>
+
+                <a href="#haut">Retour en haut</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
