@@ -181,7 +181,7 @@
   transition: transform 0.15s ease;
 }
 .nuancier__pastille[data-palette="avocado"] { --p1: #568302; --p2: #FFF8B9; }
-.nuancier__pastille[data-palette="cookies"] { --p1: #79503c; --p2: #F2E6B3; }
+.nuancier__pastille[data-palette="cookies"] { --p1: #79503c; --p2: #E8E1D6; }
 .nuancier__pastille:hover { transform: scale(1.12); }
 .nuancier__pastille[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--beige), 0 0 0 4px var(--bleu); }
 .nuancier__pastille:focus-visible { outline-offset: 5px; }
