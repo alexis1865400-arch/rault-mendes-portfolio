@@ -1,0 +1,210 @@
+/* ===== Utilitaires de mise en page ===== */
+.lien-evitement {
+  position: absolute;
+  top: -4rem;
+  left: var(--espace-s);
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--beige);
+  color: var(--bleu);
+  border-radius: var(--rayon-pilule);
+}
+.lien-evitement:focus { top: var(--espace-s); }
+
+/* Variante compacte du bouton + état « page active » */
+.bouton--petit {
+  min-height: 2.75rem;
+  padding: 0.25rem 1.25rem;
+  font-size: 1.125rem;
+  box-shadow: 0 3px 0 var(--bleu);
+}
+
+.bouton[aria-current="page"] {
+  background: var(--bleu);
+  color: var(--beige);
+}
+
+/* ===== Header ===== */
+.header {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-xs);
+  width: min(100% - 1.5rem, var(--largeur-max));
+  margin: 0.75rem auto 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--rayon-pilule);
+}
+.header__logo img { width: 3rem; height: 3rem; }
+
+.header__nav ul,
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.header__nav ul { display: flex; flex-wrap: wrap; gap: var(--espace-xs); }
+
+/* Bouton burger (caché sur grand écran) */
+.header__burger { display: none; padding-inline: 1.25rem; }
+.burger-barres,
+.burger-barres::before,
+.burger-barres::after {
+  display: block;
+  width: 1.5rem;
+  height: 3px;
+  background: var(--bleu);
+  border-radius: 2px;
+  transition: transform 0.2s ease, top 0.2s ease, background 0.2s ease;
+}
+.burger-barres { position: relative; }
+.burger-barres::before,
+.burger-barres::after { content: ""; position: absolute; left: 0; }
+.burger-barres::before { top: -7px; }
+.burger-barres::after { top: 7px; }
+.header__burger[aria-expanded="true"] .burger-barres { background: transparent; }
+.header__burger[aria-expanded="true"] .burger-barres::before { top: 0; transform: rotate(45deg); }
+.header__burger[aria-expanded="true"] .burger-barres::after { top: 0; transform: rotate(-45deg); }
+
+/* Mobile : menu déroulant (seulement si le JavaScript est actif) */
+@media (max-width: 47.99em) {
+  .js .header__burger { display: inline-flex; }
+  .js .header__nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    z-index: 10;
+    padding: var(--espace-s);
+    background: var(--beige);
+    border-radius: var(--rayon);
+    box-shadow: 0 6px 0 rgb(0 0 0 / 0.2);
+  }
+  .js .header__nav.est-ouvert { display: block; }
+  .js .header__nav ul { flex-direction: column; align-items: stretch; }
+  .js .header__nav .bouton { width: 100%; justify-content: center; }
+}
+
+/* ===== Bandeau « Je cherche un stage » ===== */
+.bandeau {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  width: min(100% - 1.5rem, var(--largeur-max));
+  margin: var(--espace-l) auto var(--espace-m);
+  padding: 0.75rem 1.25rem;
+  border-radius: 2rem;
+}
+.bandeau::after { /* queue de bulle */
+  content: "";
+  position: absolute;
+  right: 2.5rem;
+  bottom: -0.75rem;
+  width: 1.5rem;
+  height: 1rem;
+  background: var(--beige);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.bandeau__texte {
+  margin: 0;
+  font-family: var(--font-titre);
+  font-size: var(--fs-h3);
+}
+.bandeau__actions { display: flex; gap: var(--espace-xs); }
+
+/* ===== Footer ===== */
+.footer {
+  width: min(100% - 1.5rem, var(--largeur-max));
+  margin: 0 auto var(--espace-m);
+}
+.footer__carte { padding: var(--espace-m); border-radius: var(--rayon); }
+.footer__haut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espace-m) var(--espace-xl);
+}
+.footer__logo { width: 5rem; height: 5rem; }
+.footer__titre {
+  margin-bottom: var(--espace-xs);
+  font-size: var(--fs-base);
+}
+.footer a { color: inherit; }
+.footer__bas {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espace-s);
+  margin-top: var(--espace-m);
+  padding-top: var(--espace-s);
+  border-top: 3px solid var(--bleu);
+  font-size: var(--fs-petit);
+}
+
+.bouton--suite::after { transform: translateX(-0.1em) rotate(-45deg); }
+.bouton--suite:hover::after { transform: translateX(0.15em) rotate(-45deg); }
+
+/* ===== Apparition douce au défilement ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .js :is(.apropos, .services, .projets-accueil, .carrousel, .bande, .contact-carte,
+          .liens-contact, .cv-apercu, .page-texte, .projet-nav) {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .js :is(.apropos, .services, .projets-accueil, .carrousel, .bande, .contact-carte,
+          .liens-contact, .cv-apercu, .page-texte, .projet-nav).est-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Nuancier (footer) ===== */
+.footer__bas { flex-wrap: wrap; align-items: center; }
+
+.nuancier { display: flex; align-items: center; gap: 0.6rem; }
+.nuancier__pastille {
+  --p1: #588EDA;
+  --p2: #FEFDEC;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  background: linear-gradient(135deg, var(--p1) 50%, var(--p2) 50%);
+  border: 2px solid var(--bleu);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.nuancier__pastille[data-palette="avocado"] { --p1: #568302; --p2: #FFF8B9; }
+.nuancier__pastille[data-palette="cookies"] { --p1: #79503c; --p2: #E8E1D6; }
+.nuancier__pastille:hover { transform: scale(1.12); }
+.nuancier__pastille[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--beige), 0 0 0 4px var(--bleu); }
+.nuancier__pastille:focus-visible { outline-offset: 5px; }
+
+.bouton--sans-fleche::after { display: none; }
+
+/* ===== Signature : codes couleur de la palette active ===== */
+.nuancier { flex-wrap: wrap; }
+.palette-codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin: 0 0 0 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+.palette-codes__couleur { display: inline-flex; align-items: center; gap: 0.35rem; }
+.palette-codes__couleur::before {
+  content: "";
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--c);
+  border: 1.5px solid var(--bleu);
+  border-radius: 50%;
+}

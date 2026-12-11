@@ -1,0 +1,391 @@
+/* ===== Héros ===== */
+.hero {
+  --taille-perso: min(50vw, 14rem);
+  --recouvrement: clamp(3rem, 8vw, 7rem); /* partie du personnage cachée derrière le dossier */
+  position: relative;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "texte texte"
+    "bulle perso";
+  gap: var(--espace-m);
+  align-items: end;
+  width: min(100% - 1.5rem, var(--largeur-max));
+  margin: var(--espace-l) auto calc(var(--recouvrement) * -1);
+  padding-inline: var(--espace-xs);
+}
+.hero--onglets { --recouvrement: calc(3.5rem + clamp(2rem, 6vw, 5rem)); }
+@media (min-width: 48em) {
+  .hero--onglets { --recouvrement: calc(3.5rem + clamp(3rem, 10vw, 9rem)); } /* le dossier monte davantage */
+}
+
+.hero__gauche { display: contents; } /* mobile : ses enfants se placent dans la grille */
+.hero__texte { grid-area: texte; align-self: center; }
+.hero h1 {
+  margin-bottom: var(--espace-xs);
+  font-size: clamp(3rem, 1rem + 7vw, 7.5rem);
+  line-height: 1;
+}
+.hero__metier {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-texte);
+  font-size: clamp(2rem, 1rem + 4.5vw, 4.5rem);
+}
+.hero__texte .bouton { margin-top: var(--espace-l); }
+
+@media (min-width: 48em) {
+  .hero {
+    --taille-perso: clamp(13rem, 30vw, 26rem);
+    grid-template-areas: "gauche perso";
+    align-items: stretch;
+  }
+  .hero__gauche {
+    grid-area: gauche;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--espace-l);
+        padding-bottom: calc(var(--recouvrement) + 1.5rem); /* centré sur la partie visible, avec de l'air au-dessus des onglets */
+  }
+  .hero__texte { grid-area: auto; align-self: flex-start; }
+}
+
+/* ===== Personnage et bulle ===== */
+.personnage {
+  grid-area: perso;
+  justify-self: end;
+  width: var(--taille-perso);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.personnage img { width: 100%; height: auto; }
+
+.bulle {
+  position: relative;
+  grid-area: bulle;
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-right: 0.9rem; /* place pour la queue */
+  padding: 0.9rem 1.25rem;
+  color: var(--bleu);
+  font-family: var(--font-texte);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  background: var(--beige);
+  border-radius: 2rem;
+  cursor: pointer;
+}
+.bulle::after { /* mobile : queue sur le côté, vers le personnage */
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  right: -0.8rem;
+  width: 1rem;
+  height: 1.3rem;
+  background: var(--beige);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+@media (min-width: 48em) {
+  .bulle {
+    z-index: 2;
+    grid-area: auto;
+    align-self: flex-end; /* contre le personnage */
+    max-width: 20rem;
+    margin: 0 calc(var(--taille-perso) * -0.1) 0 0; /* mord un peu sur le personnage */
+    padding: 1.1rem 1.75rem;
+  }
+  .bulle::after { /* ordinateur : queue vers le haut, vers le visage */
+    top: -1.3rem;
+    right: 2rem;
+    width: 1.8rem;
+    height: 1.4rem;
+    clip-path: polygon(0 100%, 100% 100%, 100% 0);
+  }
+}
+.bulle--pop { animation: bulle-pop 0.25s ease-out; }
+@keyframes bulle-pop {
+  from { transform: scale(0.88); }
+  to { transform: scale(1); }
+}
+
+/* ===== Dossier À propos / Compétences ===== */
+.apropos {
+  width: min(100% - 1.5rem, var(--largeur-max));
+  margin: 0 auto;
+  position: relative; z-index: 1;
+}
+
+.onglets {
+  display: flex;
+  align-items: flex-end;
+  height: 3.5rem; /* hauteur fixe : le dossier ne bouge pas pendant l'animation */
+  padding-left: 0;
+}
+
+.onglet {
+  --pente: 1.25rem;
+  position: relative;
+  padding: 0.5rem 1.75rem 0.5rem 1.25rem;
+  color: var(--texte);
+  font-family: var(--font-titre);
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  background-color: var(--beige);
+  border: 0;
+  border-radius: 1rem 0 0 0;
+  clip-path: polygon(0 0, calc(100% - var(--pente)) 0, 100% 100%, 0 100%);
+  cursor: pointer;
+  transition: padding-top 0.35s ease, background-color 0.35s ease;
+}
+.onglet--competences {
+  margin-left: calc(var(--pente) * -1); /* les deux onglets s'emboîtent */
+  padding-left: calc(1.25rem + var(--pente));
+  background-color: var(--bleu-clair);
+}
+.onglet[aria-selected="true"] {
+  z-index: 1;
+  padding-top: 1rem;   /* l'onglet actif est plus haut */
+  margin-bottom: -1px; /* et chevauche le corps : aucune couture visible */
+}
+.onglet:focus-visible { outline-color: var(--bleu); outline-offset: -5px; }
+
+.dossier__corps {
+  color: var(--texte);
+  background-color: var(--beige);
+  border-radius: 0 2rem 2rem 2rem;
+  transition: background-color 0.35s ease;
+}
+.dossier__corps[data-actif="competences"] { background-color: var(--bleu-clair); }
+
+.panneau { padding: var(--espace-m); }
+@media (min-width: 48em) {
+  .panneau { padding: var(--espace-l); }
+}
+.panneau[hidden] { display: none; }
+.panneau :focus-visible { outline-color: var(--bleu); }
+.panneau--anime { animation: contenu-entree 0.4s ease-out; }
+@keyframes contenu-entree {
+  from { opacity: 0; transform: translateY(0.6rem); }
+  to { opacity: 1; transform: none; }
+}
+
+.titre-panneau {
+  margin: 0;
+  font-family: var(--font-titre);
+  font-size: var(--fs-h2);
+}
+.sous-titre {
+  margin: var(--espace-m) 0 var(--espace-xs);
+  font-family: var(--font-titre);
+  font-size: var(--fs-h3);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.panneau p { margin: 0 0 var(--espace-xs); max-width: 60ch; }
+
+/* Panneau À propos */
+.apropos__contenu {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "titre photo"
+    "cv photo"
+    "texte texte";
+  gap: var(--espace-s) var(--espace-m);
+  align-items: start;
+}
+@media (min-width: 48em) {
+  .apropos__contenu {
+    grid-template-areas:
+      "titre photo"
+      "texte photo"
+      "texte cv";
+  }
+}
+.apropos__titre { grid-area: titre; }
+.apropos__metier {
+  margin: 0;
+  font-family: var(--font-titre);
+  font-size: var(--fs-h3);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.apropos__photo {
+  grid-area: photo;
+  width: clamp(8rem, 22vw, 16rem);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+.apropos__texte { grid-area: texte; }
+.apropos__cv { grid-area: cv; justify-self: start; }
+@media (min-width: 48em) {
+  .apropos__cv { justify-self: end; align-self: end; }
+}
+
+/* Panneau Compétences */
+.competences { display: grid; gap: var(--espace-s) var(--espace-l); }
+@media (min-width: 48em) {
+  .competences { grid-template-columns: 1fr 1fr; }
+  .competences__outils { grid-column: 1 / -1; }
+}
+.competences ul { margin: 0; padding-left: 1.25rem; }
+
+.outils {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espace-s);
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 48em) {
+  .outils { grid-template-columns: repeat(6, minmax(0, 6.5rem)); }
+}
+.outils li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+.outils img { width: 3.5rem; height: 3.5rem; }
+
+/* ===== Aperçu des projets ===== */
+.projets-accueil {
+  width: min(100% - 1.5rem, var(--largeur-max));
+  margin: var(--espace-xl) auto 0;
+  text-align: center;
+}
+.titre-sticker {
+  margin-bottom: var(--espace-l);
+  color: var(--beige);
+  font-size: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+  text-shadow: 3px 3px 0 var(--ombre-titre);
+}
+
+.dossiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-l) var(--espace-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .dossiers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.dossier__lien {
+  position: relative;
+  display: block;
+  padding-top: 8.5rem; /* place pour la couverture qui dépasse */
+  color: inherit;
+  text-decoration: none;
+}
+.dossier__couverture {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  z-index: 0;
+  width: 86%;
+  height: 12rem;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0.5rem 0.5rem 0 0;
+  transform: translateX(-50%);
+  transition: transform 0.25s ease-out;
+}
+.dossier__lien:hover .dossier__couverture,
+.dossier__lien:focus-visible .dossier__couverture {
+  transform: translate(-50%, -0.75rem); /* glisse un peu hors du dossier */
+}
+
+.dossier__etiquette {
+  position: relative; /* passe devant la couverture */
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 8rem;
+  padding: var(--espace-s);
+  background: var(--beige);
+  color: var(--texte);
+  border-radius: 0 1rem 1rem 1rem;
+  line-height: 1.25;
+}
+.dossier__etiquette::before { /* languette du dossier */
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 42%;
+  height: 1.75rem;
+  background: var(--beige);
+  border-radius: 1rem 0 0 0;
+  clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 100%, 0 100%);
+}
+.dossier__etiquette strong {
+  font-family: var(--font-titre);
+  font-weight: 400;
+  font-size: var(--fs-h3);
+}
+
+.projets-accueil__suite { margin: var(--espace-l) 0 0; }
+
+/* ===== Ce que je fais ===== */
+.services {
+  width: min(100% - 1.5rem, var(--largeur-max));
+  margin: var(--espace-xl) auto 0;
+  text-align: center;
+}
+
+.services__liste {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espace-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+@media (min-width: 40em) {
+  .services__liste { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 64em) {
+  .services__liste { grid-template-columns: repeat(4, 1fr); }
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  height: 100%;
+  padding: var(--espace-m);
+  color: var(--texte);
+  background: var(--beige);
+  border: 2px solid var(--bleu);
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 0 var(--bleu);
+  text-decoration: none;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.service:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--bleu); }
+.service:active { transform: translateY(4px); box-shadow: 0 0 0 var(--bleu); }
+.service h3 { margin: 0; font-size: var(--fs-h3); }
+.service p { flex: 1; margin: 0; }
+.service__lien {
+  font-family: var(--font-titre);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
