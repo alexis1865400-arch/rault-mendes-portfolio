@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rault--Mendes | Graphic designer</title>
+  <meta name="description"
+    content="Portfolio d'Alexis Rault--Mendes, graphic designer : affiches, logos, communication et web design.">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var p = localStorage.getItem("palette");
+        if (p === "avocado" || p === "cookies") {
+          document.documentElement.dataset.palette = p;
+          document.documentElement.classList.add("palette-demarrage");
+        }
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/composants.css">
+  <link rel="stylesheet" href="css/accueil.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/accueil.js" defer></script>
+  <script src="js/apparition.js" defer></script>
+  <script src="js/palette.js" defer></script>
+  <meta name="robots" content="noindex">
+</head>
+
+
+<body id="haut">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="header fond-clair">
+    <a class="header__logo" href="index.html" aria-label="Accueil, Rault--Mendes graphic designer">
+      <img src="img/logo-site.svg" data-variante="img/logo-site-{palette}.svg"
+        data-variante="img/logo-site-{palette}.svg" alt="" width="48" height="48">
+    </a>
+
+    <button class="bouton header__burger" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span class="visuellement-cache">Menu</span>
+      <span class="burger-barres" aria-hidden="true"></span>
+    </button>
+
+    <nav id="menu-principal" class="header__nav" aria-label="Navigation principale">
+      <ul>
+        <!-- Sur chaque page, mets aria-current="page" sur le lien de la page active -->
+        <li><a class="bouton bouton--petit" href="projets.html">Mes Projets</a></li>
+        <li><a class="bouton bouton--petit" href="contact.html">Me Contacter</a></li>
+        <li><a class="bouton bouton--petit" href="cv.html">Mon CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===== Héros ===== -->
+    <section class="hero hero--onglets" aria-labelledby="titre-hero">
+      <div class="hero__gauche">
+        <div class="hero__texte">
+          <h1 id="titre-hero">Rault--Mendes <span class="hero__metier">Graphic designer</span></h1>
+          <a class="bouton bouton--grand bouton--suite" href="projets.html">Voir mes projets</a>
+        </div>
+
+        <div class="bulle" aria-hidden="true">
+          <span class="bulle__texte">Dispo pour un stage !</span>
+        </div>
+      </div>
+
+      <button class="personnage" type="button" aria-label="Le personnage : cliquer pour changer sa phrase">
+        <img src="img/personnage.png" data-variante="img/personnage-{palette}.png" alt="" width="360" height="640">
+      </button>
+      <p id="annonce-bulle" class="visuellement-cache" role="status"></p>
+    </section>
+
+    <section class="hero hero--onglets" aria-labelledby="titre-hero"></section>
+
+    <!-- ===== Dossier À propos / Compétences ===== -->
+    <section class="apropos" id="a-propos" aria-labelledby="titre-presentation">
+      <h2 id="titre-presentation" class="visuellement-cache">Présentation</h2>
+
+      <div class="onglets" role="tablist" aria-label="Choisir une présentation">
+        <button class="onglet onglet--apropos" role="tab" type="button" id="onglet-apropos" aria-selected="true"
+          aria-controls="panneau-apropos">À propos</button>
+        <button class="onglet onglet--competences" role="tab" type="button" id="onglet-competences"
+          aria-selected="false" tabindex="-1" aria-controls="panneau-competences">Compétences</button>
+      </div>
+
+      <div class="dossier__corps" data-actif="apropos">
+        <!-- Panneau À propos -->
+        <div class="panneau panneau--apropos" role="tabpanel" id="panneau-apropos" aria-labelledby="onglet-apropos">
+          <div class="apropos__contenu">
+            <div class="apropos__titre">
+              <h3 class="titre-panneau">Rault--Mendes Alexis</h3>
+              <p class="apropos__metier">Graphic designer</p>
+            </div>
+
+            <img class="apropos__photo" src="img/photo-alexis.jpg" alt="Portrait d'Alexis Rault--Mendes" width="300"
+              height="400">
+
+            <div class="apropos__texte">
+              <p>Motivé par l'envie de créer et de transmettre à travers des créations. Je m'inspire de beaucoup de
+                styles
+                différents, et essaie de retransmettre cette diversité à travers mes créations, dans des projets
+                concrets,
+                impactants, et dont le sens de la création est central.</p>
+              <h4 class="sous-titre">Formation en cours :</h4>
+              <p>BUT MMI (Métiers du Multimédia et de l'Internet) à l'IUT de Tarbes</p>
+              <h4 class="sous-titre">Disponibilité :</h4>
+              <p>Recherche un stage du 19/04 au 11/06 et/ou une alternance pour ma troisième année de formation.</p>
+            </div>
+
+            <a class="bouton apropos__cv" href="cv.html">Mon CV</a>
+          </div>
+        </div>
+
+        <!-- Panneau Compétences -->
+        <div class="panneau panneau--competences" role="tabpanel" id="panneau-competences"
+          aria-labelledby="onglet-competences" hidden>
+          <h3 class="titre-panneau">Rault--Mendes Alexis</h3>
+
+          <div class="competences">
+            <div>
+              <h4 class="sous-titre">Compétences</h4>
+              <ul>
+                <li>Conception d'identité visuelle</li>
+                <li>Création de logo</li>
+                <li>Design d'affiches</li>
+                <li>Illustration numérique et papier</li>
+                <li>Compétences en communication</li>
+                <li>UI/UX et webdesign</li>
+                <li>Gestion de projet</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="sous-titre">Centres d'intérêts</h4>
+              <ul>
+                <li>Création et conception de visuels forts, design</li>
+                <li>La mode et la conception de mode</li>
+                <li>La pratique de sports</li>
+                <li>Mon engagement en tant que sapeur-pompier</li>
+              </ul>
+            </div>
+
+            <div class="competences__outils">
+              <h4 class="sous-titre">Outils</h4>
+              <ul class="outils">
+                <li><img src="img/outils/outil-illustrator.svg" data-variante="img/outils/outil-illustrator-{palette}.svg" alt="" width="56" height="56"><span>Adobe
+                    Illustrator</span></li>
+                <li><img src="img/outils/outil-photoshop.svg" data-variante="img/outils/outil-photoshop-{palette}.svg" alt="" width="56" height="56"><span>Adobe Photoshop</span>
+                </li>
+                <li><img src="img/outils/outil-indesign.svg" data-variante="img/outils/outil-indesign-{palette}.svg" alt="" width="56" height="56"><span>Adobe InDesign</span>
+                </li>
+                <li><img src="img/outils/outil-krita.svg" data-variante="img/outils/outil-krita-{palette}.svg" alt="" width="56" height="56"><span>Krita</span></li>
+                <li><img src="img/outils/outil-figma.svg" data-variante="img/outils/outil-figma-{palette}.svg" alt="" width="56" height="56"><span>Figma</span></li>
+                <li><img src="img/outils/outil-html-css-js.svg" data-variante="img/outils/outil-html-css-js-{palette}.svg" alt="" width="56" height="56"><span>HTML5, CSS3,
+                    JS</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Ce que je fais ===== -->
+    <section class="services" aria-labelledby="titre-services">
+      <h2 id="titre-services" class="titre-sticker">Ce que je fais</h2>
+      <ul class="services__liste">
+        <li>
+          <a class="service" href="projets.html?categorie=affiches">
+            <h3>Affiches</h3>
+            <p>Des affiches qui accrochent l'œil pour des clubs, des événements et des projets.</p>
+            <span class="service__lien">Voir les affiches</span>
+          </a>
+        </li>
+        <li>
+          <a class="service" href="projets.html?categorie=logos">
+            <h3>Logos et identité</h3>
+            <p>Des logos et des identités visuelles qui racontent une marque ou une équipe.</p>
+            <span class="service__lien">Voir les logos</span>
+          </a>
+        </li>
+        <li>
+          <a class="service" href="projets.html?categorie=communication">
+            <h3>Communication</h3>
+            <p>Des supports et des visuels pour faire passer un message clair.</p>
+            <span class="service__lien">Voir la communication</span>
+          </a>
+        </li>
+        <li>
+          <a class="service" href="projets.html?categorie=sites">
+            <h3>Web design</h3>
+            <p>Des maquettes et des sites web pensés pour être simples à utiliser.</p>
+            <span class="service__lien">Voir les sites web</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Aperçu des projets ===== -->
+    <section class="projets-accueil" aria-labelledby="titre-projets">
+      <h2 id="titre-projets" class="titre-sticker">Mes Projets</h2>
+
+      <ul class="dossiers">
+        <li class="dossier">
+          <a class="dossier__lien" href="projet-match-hbca.html">
+            <img class="dossier__couverture" src="img/projets/projet-match-hbca-couverture.jpg" alt="" loading="lazy"
+              decoding="async">
+            <span class="dossier__etiquette"><strong>Affiches</strong><span>Match du HBCA</span></span>
+          </a>
+        </li>
+        <li class="dossier">
+          <a class="dossier__lien" href="projet-fete-de-mont.html">
+            <img class="dossier__couverture" src="img/projets/projet-fete-de-mont-couverture.jpg" alt="" loading="lazy"
+              decoding="async">
+            <span class="dossier__etiquette"><strong>Affiches</strong><span>Fêtes de Mont</span></span>
+          </a>
+        </li>
+        <li class="dossier">
+          <a class="dossier__lien" href="projet-karma-tour.html">
+            <img class="dossier__couverture" src="img/projets/projet-karma-tour-couverture.jpg" alt="" loading="lazy"
+              decoding="async">
+            <span class="dossier__etiquette"><strong>Affiche</strong><span>Karma Tour</span></span>
+          </a>
+        </li>
+        <li class="dossier">
+          <a class="dossier__lien" href="projet-pyr-tech-carte-visite.html">
+            <img class="dossier__couverture" src="img/projets/projet-pyr-tech-carte-visite-couverture.jpg" alt=""
+              loading="lazy" decoding="async">
+            <span class="dossier__etiquette"><strong>Conception de</strong><span>carte de visite</span></span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="projets-accueil__suite">
+        <a class="bouton" href="projets.html">Voir plus de projets</a>
+      </p>
+    </section>
+
+  </main>
+
+  <aside class="bandeau fond-clair" aria-label="Disponibilité">
+    <p class="bandeau__texte">Je cherche un stage ou une alternance</p>
+    <div class="bandeau__actions">
+      <a class="bouton bouton--petit" href="contact.html">Me Contacter</a>
+      <a class="bouton bouton--petit" href="cv.html">Mon CV</a>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="footer__carte fond-clair">
+      <div class="footer__haut">
+        <img class="footer__logo" src="img/logo-site.svg" data-variante="img/logo-site-{palette}.svg" alt="" width="80"
+          height="80">
+
+        <nav aria-label="Navigation du pied de page">
+          <h2 class="footer__titre">Navigation</h2>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="projets.html">Mes Projets</a></li>
+            <li><a href="contact.html">Me Contacter</a></li>
+            <li><a href="cv.html">Mon CV</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="footer__titre">Contact</h2>
+          <ul>
+            <li>LinkedIn : <a href="https://www.linkedin.com/in/alexis-rault-mendes" target="_blank" rel="noopener">Alexis Rault--Mendes</a></li>
+            <li>Instagram : <a href="https://www.instagram.com/imagin.brand/" target="_blank" rel="noopener">@imagin.brand</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bas">
+        <a href="mentions-legales.html">Mentions légales</a>
+
+        <div class="nuancier" role="group" aria-label="Changer la palette de couleurs du site">
+          <button class="nuancier__pastille" type="button" data-palette="bleu" aria-pressed="true"
+            aria-label="Palette bleue" title="Palette bleue"></button>
+          <button class="nuancier__pastille" type="button" data-palette="avocado" aria-pressed="false"
+            aria-label="Palette avocado" title="Palette avocado"></button>
+          <button class="nuancier__pastille" type="button" data-palette="cookies" aria-pressed="false"
+            aria-label="Palette cookies" title="Palette cookies"></button>
+          <p class="palette-codes" aria-hidden="true"></p>
+        </div>
+
+        <a href="#haut">Retour en haut</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
