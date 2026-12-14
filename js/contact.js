@@ -22,10 +22,10 @@
         if (!reponse.ok || !donnees.success) throw new Error(donnees.message);
 
         formulaire.reset();
-        statut.textContent = "Merci ! Ton message a bien été envoyé, je te réponds rapidement.";
+        statut.textContent = "Merci ! Votre message est bien parti, je vous réponds rapidement.";
       } catch (erreur) {
         statut.textContent =
-          "Oups, le message n'a pas pu partir. Réessaie ou écris-moi directement par e-mail.";
+          "Le message n’est pas parti. Réessayez ou écrivez-moi directement par e-mail.";
       } finally {
         envoyer.disabled = false;
       }
