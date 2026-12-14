@@ -70,11 +70,10 @@ if (personnage && bulle) {
   const annonce = document.getElementById("annonce-bulle");
 
   const phrases = [
-    "Dispo pour un stage !",
-    "Dispo du 19/04 au 11/06 !",
+    "Dispo pour un stage...",
+    "...Du 19/04 au 11/06 !",
     "Et en alternance aussi !",
-    "Toujours dispo pour un stage !",
-    "Psst… une surprise t'attend en bas de page !"
+    "Qui dit graphiste, dit DA !"
   ];
 
   // Sécurité : la phrase affichée au départ fait toujours partie de la liste
