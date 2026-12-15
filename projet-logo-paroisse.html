@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Logo de la paroisse d'Argelès-Gazost | Rault--Mendes, graphic designer</title>
+    <meta name="description"
+        content="Création du logo du regroupement de paroisses d'Argelès-Gazost et de ses variantes pour le web, par Alexis Rault--Mendes.">
+    <script>
+        (function () {
+            document.documentElement.classList.add("js");
+            try {
+                var p = localStorage.getItem("palette");
+                if (p === "avocado" || p === "cookies") {
+                    document.documentElement.dataset.palette = p;
+                    document.documentElement.classList.add("palette-demarrage");
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <link rel="icon" href="img/logo-site.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/composants.css">
+    <link rel="stylesheet" href="css/projets.css">
+    <link rel="stylesheet" href="css/projet.css">
+    <script src="js/menu.js" defer></script>
+    <script src="js/lightbox.js" defer></script>
+    <script src="js/apparition.js" defer></script>
+    <script src="js/palette.js" defer></script>
+    <link rel="icon" href="img/logo-site.svg" type="image/svg+xml" sizes="any">
+    <meta name="robots" content="noindex">
+    <meta name="robots" content="noindex">
+</head>
+
+
+<body id="haut">
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+    <header class="header fond-clair">
+        <a class="header__logo" href="index.html" aria-label="Accueil, Rault--Mendes graphic designer">
+            <img src="img/logo-site.svg" data-variante="img/logo-site-{palette}.svg" alt="" width="48" height="48">
+        </a>
+
+        <span class="header__nom">Rault--Mendes</span>
+
+        <button class="bouton header__burger" type="button" aria-expanded="false" aria-controls="menu-principal">
+            <span class="visuellement-cache">Menu</span>
+            <span class="burger-barres" aria-hidden="true"></span>
+        </button>
+
+        <nav id="menu-principal" class="header__nav" aria-label="Navigation principale">
+            <ul>
+                <!-- Sur chaque page, mets aria-current="page" sur le lien de la page active -->
+                <li><a class="bouton bouton--petit" href="index.html">Accueil</a></li>
+                <li><a class="bouton bouton--petit" href="projets.html">Mes Projets</a></li>
+                <li><a class="bouton bouton--petit" href="contact.html">Me Contacter</a></li>
+                <li><a class="bouton bouton--petit" href="cv.html">Mon CV</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenu">
+        <div class="projet-retour"><a class="bouton" href="projets.html">Retour aux projets</a></div>
+
+        <section class="projet-hero" aria-labelledby="titre-projet">
+            <div>
+                <h1 id="titre-projet">Logo de la paroisse d’Argelès-Gazost</h1>
+                <p class="projet-hero__type">Projet pro - Identité visuelle</p>
+                <ul class="etiquettes" aria-label="Informations sur le projet">
+                    <li>2026</li>
+                    <li>Illustrator</li>
+                    <li>Logo - Déclinaisons</li>
+                </ul>
+            </div>
+            <img class="projet-hero__visuel" src="img/projets/logo-paroisse/logo-paroisse-principal.png"
+                alt="Logo du regroupement de paroisses d'Argelès-Gazost">
+        </section>
+
+        <section class="bande fond-clair projet-texte" aria-label="Contexte et objectifs">
+            <div>
+                <h2>Le projet</h2>
+                <p>Un nouveau regroupement de paroisses mérite un visage. Après les affiches de la kermesse et du
+                    vide-greniers, la paroisse d’Argelès-Gazost m’a confié la création du nouveau logo du regroupement.
+                    Il a été adopté. On m’a ensuite recontacté pour réaliser ses variantes pour le site web, et je
+                    continue d’aider pour les retouches.</p>
+            </div>
+            <div>
+                <h2>Objectifs</h2>
+                <ul>
+                    <li>Doter le regroupement d’un logo à son image</li>
+                    <li>Prévoir des versions adaptées à chaque usage</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="bande" aria-labelledby="titre-variantes">
+            <h2 id="titre-variantes">Le logo et ses variantes</h2>
+            <p>Principale, noir et blanc, simplifiée, typographie seule : une version pour chaque usage.</p>
+            <ul class="grille-visuels grille-logos">
+                <li><img src="img/projets/logo-paroisse/logo-paroisse-principal.png" alt="Logo principal"
+                        loading="lazy"></li>
+                <li><img src="img/projets/logo-paroisse/logo-paroisse-noir-blanc.png" alt="Logo en noir et blanc"
+                        loading="lazy"></li>
+                <li><img src="img/projets/logo-paroisse/logo-paroisse-simplifie.png" alt="Logo simplifié"
+                        loading="lazy"></li>
+                <li><img src="img/projets/logo-paroisse/logo-paroisse-typo.png" alt="Version typographique seule"
+                        loading="lazy"></li>
+            </ul>
+        </section>
+
+        <section class="bande fond-clair projet-suite projet-details" aria-label="Bilan">
+            <div>
+                <h2>Outils</h2>
+                <p>Illustrator.</p>
+            </div>
+            <div>
+                <h2>Bilan</h2>
+                <p>J’ai appris à prendre en compte les retours d’une équipe, et à pousser un logo plus loin :
+                    déclinaisons, retouches, usages sur le web.</p>
+            </div>
+        </section>
+
+        <section class="bande fond-clair" aria-labelledby="titre-lies">
+            <h2 id="titre-lies">Le logo en action</h2>
+            <ul class="cartes-liees">
+                <li><a class="carte-liee" href="projet-vide-grenier.html">
+                        <img src="img/projets/vide-grenier/projet-vide-grenier-couverture.jpg" alt="" loading="lazy">
+                        <span class="carte-liee__titre">Kermesse et vide-greniers</span>
+                        <span>Les affiches de l’été 2026 <span aria-hidden="true">→</span></span>
+                    </a></li>
+            </ul>
+        </section>
+    </main>
+
+    <aside class="bandeau fond-clair" aria-label="Disponibilité">
+        <p class="bandeau__texte">Un stage, une alternance ? Parlons-en.</p>
+        <div class="bandeau__actions">
+            <a class="bouton bouton--petit" href="contact.html">Me Contacter</a>
+            <a class="bouton bouton--petit" href="cv.html">Mon CV</a>
+        </div>
+    </aside>
+
+    <footer class="footer">
+        <div class="footer__carte fond-clair">
+            <div class="footer__haut">
+                <img class="footer__logo" src="img/logo-site.svg" data-variante="img/logo-site-{palette}.svg" alt=""
+                    width="80" height="80">
+
+                <nav aria-label="Navigation du pied de page">
+                    <h2 class="footer__titre">Navigation</h2>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="projets.html">Mes Projets</a></li>
+                        <li><a href="contact.html">Me Contacter</a></li>
+                        <li><a href="cv.html">Mon CV</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h2 class="footer__titre">Contact</h2>
+                    <ul>
+                        <li>LinkedIn : <a href="https://www.linkedin.com/in/alexis-rault-mendes" target="_blank"
+                                rel="noopener">Alexis Rault--Mendes</a></li>
+                        <li>Instagram : <a href="https://www.instagram.com/imagin.brand/" target="_blank"
+                                rel="noopener">@imagin.brand</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bas">
+                <a href="mentions-legales.html">Mentions légales</a>
+
+                <div class="nuancier" role="group" aria-label="Changer la palette de couleurs du site">
+                    <button class="nuancier__pastille" type="button" data-palette="bleu" aria-pressed="true"
+                        aria-label="Palette bleue" title="Palette bleue"></button>
+                    <button class="nuancier__pastille" type="button" data-palette="avocado" aria-pressed="false"
+                        aria-label="Palette avocado" title="Palette avocado"></button>
+                    <button class="nuancier__pastille" type="button" data-palette="cookies" aria-pressed="false"
+                        aria-label="Palette rouge cookies" title="Palette rouge cookies"></button>
+                </div>
+
+                <a href="#haut">Retour en haut</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

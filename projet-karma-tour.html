@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Affiche Karma Tour, projet personnel | Rault--Mendes, graphic designer</title>
+    <meta name="description"
+        content="Proposition d'affiche non officielle pour la tournée Karma Tour de Bigflo & Oli, par Alexis Rault--Mendes.">
+    <script>
+        (function () {
+            document.documentElement.classList.add("js");
+            try {
+                var p = localStorage.getItem("palette");
+                if (p === "avocado" || p === "cookies") {
+                    document.documentElement.dataset.palette = p;
+                    document.documentElement.classList.add("palette-demarrage");
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <link rel="icon" href="img/logo-site.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/composants.css">
+    <link rel="stylesheet" href="css/projets.css">
+    <link rel="stylesheet" href="css/projet.css">
+    <script src="js/menu.js" defer></script>
+    <script src="js/lightbox.js" defer></script>
+    <script src="js/apparition.js" defer></script>
+    <script src="js/palette.js" defer></script>
+    <link rel="icon" href="img/logo-site.svg" type="image/svg+xml" sizes="any">
+    <meta name="robots" content="noindex">
+    <meta name="robots" content="noindex">
+</head>
+
+
+<body id="haut">
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+    <header class="header fond-clair">
+        <a class="header__logo" href="index.html" aria-label="Accueil, Rault--Mendes graphic designer">
+            <img src="img/logo-site.svg" data-variante="img/logo-site-{palette}.svg" alt="" width="48" height="48">
+        </a>
+
+        <span class="header__nom">Rault--Mendes</span>
+
+        <button class="bouton header__burger" type="button" aria-expanded="false" aria-controls="menu-principal">
+            <span class="visuellement-cache">Menu</span>
+            <span class="burger-barres" aria-hidden="true"></span>
+        </button>
+
+        <nav id="menu-principal" class="header__nav" aria-label="Navigation principale">
+            <ul>
+                <!-- Sur chaque page, mets aria-current="page" sur le lien de la page active -->
+                <li><a class="bouton bouton--petit" href="index.html">Accueil</a></li>
+                <li><a class="bouton bouton--petit" href="projets.html">Mes Projets</a></li>
+                <li><a class="bouton bouton--petit" href="contact.html">Me Contacter</a></li>
+                <li><a class="bouton bouton--petit" href="cv.html">Mon CV</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenu">
+        <div class="projet-retour"><a class="bouton" href="projets.html">Retour aux projets</a></div>
+
+        <section class="projet-hero" aria-labelledby="titre-projet">
+            <div>
+                <h1 id="titre-projet">Affiche Karma Tour</h1>
+                <p class="projet-hero__type">Projet personnel - Affiche</p>
+                <ul class="etiquettes" aria-label="Informations sur le projet">
+                    <li>2026</li>
+                    <li>Photoshop</li>
+                    <li>Non officiel</li>
+                </ul>
+                <p><strong>Projet personnel et non officiel, réalisé dans un but pédagogique et créatif.</strong> Sans
+                    lien avec Bigflo &amp; Oli ni leur production.</p>
+            </div>
+            <img class="projet-hero__visuel" src="img/projets/karma-tour/projet-karma-tour-couverture.jpg"
+                alt="Affiche non officielle du Karma Tour de Bigflo et Oli">
+        </section>
+
+        <section class="bande fond-clair projet-texte" aria-label="Contexte et objectifs">
+            <div>
+                <h2>Le projet</h2>
+                <p>Peu de couleurs, beaucoup à dire. J’apprécie particulièrement Bigflo &amp; Oli : leur album
+                    <em>Karma</em>, sorti en mars 2026, m’a donné un terrain de jeu pour tester un nouveau style et
+                    enrichir mon portfolio. J’ai réalisé cette affiche seul, avec l’envie de la leur faire parvenir.</p>
+            </div>
+            <div>
+                <h2>Contraintes choisies</h2>
+                <ul>
+                    <li>Limiter la palette et jouer sur les contrastes</li>
+                    <li>Glisser des détails subtils en référence à l’album</li>
+                    <li>Rester lisible, sans surcharge, et à leur image</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="bande" aria-labelledby="titre-visuels">
+            <h2 id="titre-visuels">Le visuel et ses secrets</h2>
+            <p>À gauche, l’affiche. À droite, les détails cachés révélés.</p>
+            <ul class="grille-visuels">
+                <li><img src="img/projets/karma-tour/projet-karma-tour-visuel-01.jpg" alt="Affiche finale du Karma Tour"
+                        loading="lazy"></li>
+                <li><img src="img/projets/karma-tour/projet-karma-tour-details.jpg"
+                        alt="Affiche avec les détails cachés mis en évidence" loading="lazy"></li>
+            </ul>
+        </section>
+
+        <section class="bande fond-clair" aria-labelledby="titre-variantes">
+            <h2 id="titre-variantes">Les variantes</h2>
+            <ul class="grille-visuels">
+                <li><img src="img/projets/karma-tour/projet-karma-tour-variante-01.jpg"
+                        alt="Première variante de l'affiche" loading="lazy"></li>
+                <li><img src="img/projets/karma-tour/projet-karma-tour-variante-02.jpg"
+                        alt="Deuxième variante de l'affiche" loading="lazy"></li>
+            </ul>
+        </section>
+
+        <section class="bande fond-clair projet-texte" aria-label="Démarche et bilan">
+            <div>
+                <h2>Démarche</h2>
+                <p>J’ai étudié des affiches existantes, cherché une photo du binôme, listé les éléments et les
+                    informations pratiques, puis multiplié les essais. Le vrai défi : intégrer les dates de la tournée
+                    sans sacrifier la lisibilité ni le visuel.</p>
+            </div>
+            <div>
+                <h2>Bilan</h2>
+                <p>Je suis content du résultat, dans l’esprit de l’album. J’ai diversifié mes techniques et appris à me
+                    faire confiance : oser montrer un projet de cœur.</p>
+            </div>
+        </section>
+
+        <section class="bande fond-clair" aria-labelledby="titre-lies">
+            <h2 id="titre-lies">D’autres affiches</h2>
+            <ul class="cartes-liees">
+                <li><a class="carte-liee" href="projet-match-hbca.html">
+                        <img src="img/projets/match-hbca/projet-match-hbca-mockup-01.jpg" alt="" loading="lazy">
+                        <span class="carte-liee__titre">Les affiches de match</span>
+                        <span>Quatre visuels pour un soir de reprise <span aria-hidden="true">→</span></span>
+                    </a></li>
+            </ul>
+        </section>
+    </main>
+
+    <aside class="bandeau fond-clair" aria-label="Disponibilité">
+        <p class="bandeau__texte">Un stage, une alternance ? Parlons-en.</p>
+        <div class="bandeau__actions">
+            <a class="bouton bouton--petit" href="contact.html">Me Contacter</a>
+            <a class="bouton bouton--petit" href="cv.html">Mon CV</a>
+        </div>
+    </aside>
+
+    <footer class="footer">
+        <div class="footer__carte fond-clair">
+            <div class="footer__haut">
+                <img class="footer__logo" src="img/logo-site.svg" data-variante="img/logo-site-{palette}.svg" alt=""
+                    width="80" height="80">
+
+                <nav aria-label="Navigation du pied de page">
+                    <h2 class="footer__titre">Navigation</h2>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="projets.html">Mes Projets</a></li>
+                        <li><a href="contact.html">Me Contacter</a></li>
+                        <li><a href="cv.html">Mon CV</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h2 class="footer__titre">Contact</h2>
+                    <ul>
+                        <li>LinkedIn : <a href="https://www.linkedin.com/in/alexis-rault-mendes" target="_blank"
+                                rel="noopener">Alexis Rault--Mendes</a></li>
+                        <li>Instagram : <a href="https://www.instagram.com/imagin.brand/" target="_blank"
+                                rel="noopener">@imagin.brand</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bas">
+                <a href="mentions-legales.html">Mentions légales</a>
+
+                <div class="nuancier" role="group" aria-label="Changer la palette de couleurs du site">
+                    <button class="nuancier__pastille" type="button" data-palette="bleu" aria-pressed="true"
+                        aria-label="Palette bleue" title="Palette bleue"></button>
+                    <button class="nuancier__pastille" type="button" data-palette="avocado" aria-pressed="false"
+                        aria-label="Palette avocado" title="Palette avocado"></button>
+                    <button class="nuancier__pastille" type="button" data-palette="cookies" aria-pressed="false"
+                        aria-label="Palette rouge cookies" title="Palette rouge cookies"></button>
+                </div>
+
+                <a href="#haut">Retour en haut</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
