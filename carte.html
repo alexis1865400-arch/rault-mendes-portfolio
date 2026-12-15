@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!--
+  IMAGES À CRÉER, à placer dans img/carte/
+  - carte-recto.png : nom, « graphic designer », l'essentiel
+  - carte-verso.png : ton illustration
+  Taille : 1700 x 1100 px (85 x 55 mm). Coins carrés (arrondis par le code).
+  Aucun texte à moins de 80 px des bords. Peu de texte, lisible sur téléphone.
+  Si possible, moins de 500 Ko par image.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Carte de visite | Alexis Rault--Mendes, graphic designer</title>
+  <link rel="icon" href="img/logo-site.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    body.page-carte { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; padding: 1rem; box-sizing: border-box; background: #588EDA; overflow-x: hidden; }
+    .cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .scene { width: min(94vw, 44rem, 95vh); perspective: 1200px; animation: flotte 5s ease-in-out infinite; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+    .carte { display: block; position: relative; aspect-ratio: 85 / 55; transform-style: preserve-3d; transition: transform 0.6s; border-radius: 1rem; }
+    .scene.saisie, .scene.saisie .carte { cursor: grabbing; }
+    .scene.saisie .carte { transition: none; }
+    .incline { transform-style: preserve-3d; transition: transform 0.15s ease-out; }
+    .face { position: absolute; inset: 0; display: grid; place-content: center; overflow: hidden; border-radius: 1rem; background: #FEFDEC; color: #23569F; text-align: center; font-size: 1.3rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / 0.3); }
+    .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .verso { transform: rotateY(180deg); }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .actions a, .actions button { font: inherit; padding: 0.7rem 1.5rem; border-radius: 2rem; border: 2px solid #FEFDEC; cursor: pointer; text-decoration: none; }
+    .actions a { background: #FEFDEC; color: #23569F; }
+    .actions button { background: #23569F; color: #FEFDEC; }
+    .carte:focus-visible, .actions :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    @keyframes flotte { 50% { transform: translateY(-0.7rem); } }
+    @media (prefers-reduced-motion: reduce) {
+      .scene { animation: none; }
+      .carte, .incline { transition: none; }
+    }
+  </style>
+</head>
+<body class="page-carte">
+  <h1 class="cache">Alexis Rault--Mendes, graphic designer</h1>
+
+  <div class="scene">
+    <div class="incline">
+      <a class="carte" href="index.html" aria-label="Carte de visite d’Alexis Rault--Mendes, graphic designer : voir le portfolio">
+        <span class="face">Alexis Rault--Mendes<br>graphic designer<img src="img/carte/carte-recto.png" alt="" onerror="this.remove()"></span>
+        <span class="face verso">Verso<img src="img/carte/carte-verso.png" alt="" onerror="this.remove()"></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a href="index.html">Voir mon portfolio</a>
+    <button type="button" aria-pressed="false">Retourner la carte</button>
+  </div>
+
+  <script>
+    const scene = document.querySelector('.scene');
+    const carte = document.querySelector('.carte');
+    const incline = document.querySelector('.incline');
+    const bouton = document.querySelector('.actions button');
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let angle = 0, depart = null, angleDepart = 0, glisse = false;
+    carte.draggable = false;
+
+    const tourner = (a) => {
+      angle = a;
+      carte.style.transform = `rotateY(${a}deg)`;
+      bouton.setAttribute('aria-pressed', Math.abs(Math.round(a / 180)) % 2 === 1);
+    };
+
+    scene.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      depart = e.clientX;
+      angleDepart = angle;
+      glisse = false;
+    });
+
+    addEventListener('pointermove', (e) => {
+      if (depart !== null) {
+        const ecart = e.clientX - depart;
+        if (!glisse && Math.abs(ecart) > 8) {
+          glisse = true;
+          scene.classList.add('saisie');
+          incline.style.transform = '';
+        }
+        if (glisse) tourner(angleDepart + ecart * 0.6);
+      } else if (!calme && e.pointerType === 'mouse') {
+        const x = e.clientX / innerWidth - 0.5;
+        const y = e.clientY / innerHeight - 0.5;
+        incline.style.transform = `rotateY(${x * 20}deg) rotateX(${y * -20}deg)`;
+      }
+    });
+
+    const lacher = () => {
+      if (depart === null) return;
+      depart = null;
+      scene.classList.remove('saisie');
+      if (glisse) tourner(Math.round(angle / 180) * 180);
+    };
+    addEventListener('pointerup', lacher);
+    addEventListener('pointercancel', lacher);
+
+    // Après un glissement, le clic n'ouvre pas le portfolio
+    carte.addEventListener('click', (e) => {
+      if (glisse && e.detail !== 0) e.preventDefault();
+    });
+
+    bouton.addEventListener('click', () => tourner(angle + 180));
+  </script>
+</body>
+</html>
