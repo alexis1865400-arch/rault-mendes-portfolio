@@ -258,4 +258,4 @@
 /* ===== Nom à côté du logo ===== */
 .header .header__logo { display: flex; align-items: center; gap: 0.5rem; width: auto; }
 .header .header__logo img { flex-shrink: 0; }
-.header__nom { font-family: "Acme", sans-serif; font-size: 1.3rem; color: var(--bleu); white-space: nowrap; }
+.header__nom { font-family: "Acme", sans-serif; font-size: 1.3rem; color: var(--beige); white-space: nowrap; }
