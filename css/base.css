@@ -20,7 +20,6 @@
   --bleu-clair: #CDE0FA;   /* teinte secondaire (dossier Compétences) */
   --ombre-titre: #3A68B0;  /* ombre décorative du titre « Mes Projets » */
   --texte: #23569F;    /* texte sur les zones claires */
-  --texte-fond: #0A1C38;
 
   /* Polices */
   --font-titre: "Acme", "Arial Rounded MT Bold", system-ui, sans-serif;
@@ -53,7 +52,6 @@ html[data-palette="avocado"] {
   --bleu-clair: #c2db93;
   --ombre-titre: #192501;
   --texte: #465A22;
-  --texte-fond: #232E11;
 }
 html[data-palette="cookies"] {
   --bleu: #79503c;
@@ -61,7 +59,6 @@ html[data-palette="cookies"] {
   --bleu-clair: #d4a28b;
   --ombre-titre: #25160f;
   --texte: #614030;
-  --texte-fond: #E8E1D6;
 }
 
 /* Changement de palette : simple fondu */
@@ -83,7 +80,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bleu);
-    color: var(--texte-fond);
+  color: var(--beige);
   font-family: var(--font-texte);
   font-size: var(--fs-base);
   line-height: 1.6;
