@@ -29,7 +29,7 @@
   transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 .filtre:active { transform: translateY(3px); box-shadow: 0 0 0 var(--bleu); }
-.filtre[aria-pressed="true"] { color: var(--beige); background: var(--bleu); }
+.filtre[aria-pressed="true"] { color: var(--texte-fond); background: var(--bleu); }
 .filtre__nombre { margin-left: 0.15rem; }
 
 .aucun-projet {
@@ -49,7 +49,7 @@
   height: 1.5rem;
   margin-left: 0.5rem;
   padding-inline: 0.3rem;
-  color: var(--beige);
+  color: var(--texte-fond);
   font-size: 1rem;
   background: var(--bleu);
   border-radius: var(--rayon-pilule);
