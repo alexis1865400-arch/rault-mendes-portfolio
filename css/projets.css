@@ -96,7 +96,12 @@
 
 /* Affiches (A3/A4) : proportions d'origine, rien n'est rogné */
 .carrousel--affiches .carrousel__liste { align-items: flex-start; }
-.carrousel--affiches .carte-projet__visuel { aspect-ratio: auto; height: auto; }
+.carrousel--affiches .carte-projet__visuel {
+  aspect-ratio: 210 / 297;   /* boîte A4 commune à toutes les affiches */
+  height: auto;
+  object-fit: contain;       /* rien n'est rogné, l'affiche étroite est centrée */
+}
+
 .carrousel--logos { --ratio: 1 / 1; }
 .carrousel--communication { --ratio: 3 / 4; }
 .carrousel--sites { --ratio: 16 / 10; }
