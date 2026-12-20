@@ -504,3 +504,13 @@ html:has(.lightbox[open]) {
   .grille-visuels.grille-logos.grille-logos--tuiles { --ecart: 2rem; }
   .grille-logos--tuiles > li { padding: 1.25rem; }
 }
+
+/* ===== Affiche interactive : plan de travail discret, planche lisible ===== */
+.charte--plan img { max-height: 40vh; }
+.defilement img { height: 14rem; }
+.defilement .zoom { width: max-content; }
+
+@media (min-width: 48em) {
+  .charte--plan img { max-height: 50vh; }
+  .defilement img { height: 20rem; }
+}
