@@ -505,12 +505,20 @@ html:has(.lightbox[open]) {
   .grille-logos--tuiles > li { padding: 1.25rem; }
 }
 
-/* ===== Affiche interactive : plan de travail discret, planche lisible ===== */
-.charte--plan img { max-height: 40vh; }
-.defilement img { height: 14rem; }
+/* ===== Affiche interactive : plan de travail et calques côte à côte ===== */
+.coulisses-duo { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; margin-top: 1.5rem; }
+.coulisses-duo .charte, .coulisses-duo .defilement { margin: 0; }
+.coulisses-duo .charte--plan img { max-height: 40vh; }
+.coulisses-duo .defilement img { height: 14rem; }
 .defilement .zoom { width: max-content; }
 
 @media (min-width: 48em) {
-  .charte--plan img { max-height: 50vh; }
-  .defilement img { height: 20rem; }
+  .coulisses-duo { --h: 22rem; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2rem; }
+  .coulisses-duo .charte, .coulisses-duo .defilement { flex: 0 0 auto; }
+  .coulisses-duo .charte--plan img,
+  .coulisses-duo .defilement img { height: var(--h); width: auto; max-height: none; }
+}
+
+@media (min-width: 64em) {
+  .coulisses-duo { --h: min(30rem, 75vh); }
 }
