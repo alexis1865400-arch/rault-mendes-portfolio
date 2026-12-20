@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carte de visite Pyr Tech | Rault--Mendes, graphic designer</title>
+    <meta name="description"
+        content="Carte de visite et mascotte pour la micro-entreprise Pyr Tech, créées de zéro par Alexis Rault--Mendes.">
+    <script>
+        (function () {
+            document.documentElement.classList.add("js");
+            try {
+                var p = localStorage.getItem("palette");
+                if (p === "avocado" || p === "cookies") {
+                    document.documentElement.dataset.palette = p;
+                    document.documentElement.classList.add("palette-demarrage");
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <link rel="icon" href="img/logo-site.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/composants.css">
+    <link rel="stylesheet" href="css/projets.css">
+    <link rel="stylesheet" href="css/projet.css">
+    <script src="js/menu.js" defer></script>
+    <script src="js/lightbox.js" defer></script>
+    <script src="js/apparition.js" defer></script>
+    <script src="js/palette.js" defer></script>
+    <link rel="icon" href="img/logo-site.svg" type="image/svg+xml" sizes="any">
+    <meta name="robots" content="noindex">
+
+    <link rel="canonical" href="https://alexisraultmendes.fr/projet-pyr-tech-carte-visite.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Alexis Rault--Mendes">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:url" content="https://alexisraultmendes.fr/projet-pyr-tech-carte-visite.html">
+    <meta property="og:title" content="Carte de visite Pyr Tech | Rault--Mendes, graphic designer">
+    <meta property="og:description" content="Carte de visite et mascotte pour la micro-entreprise Pyr Tech, créées de zéro par Alexis Rault--Mendes.">
+    <meta property="og:image" content="https://alexisraultmendes.fr/img/apercu-partage.png">
+    <meta property="og:image:alt" content="Portfolio d'Alexis Rault--Mendes, graphic designer">
+    <meta name="twitter:card" content="summary_large_image">
+</head>
+
+
+<body id="haut">
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+    <header class="header fond-clair">
+        <a class="header__logo" href="index.html" aria-label="Accueil, Rault--Mendes graphic designer">
+            <img src="img/logo-site.svg" data-variante="img/logo-site-{palette}.svg" alt="" width="48" height="48">
+        </a>
+
+        <span class="header__nom">Alexis Rault--Mendes</span>
+
+        <button class="bouton header__burger" type="button" aria-expanded="false" aria-controls="menu-principal">
+            <span class="visuellement-cache">Menu</span>
+            <span class="burger-barres" aria-hidden="true"></span>
+        </button>
+
+        <nav id="menu-principal" class="header__nav" aria-label="Navigation principale">
+            <ul>
+                <!-- Sur chaque page, mets aria-current="page" sur le lien de la page active -->
+                <li><a class="bouton bouton--petit" href="index.html">Accueil</a></li>
+                <li><a class="bouton bouton--petit" href="projets.html">Mes Projets</a></li>
+                <li><a class="bouton bouton--petit" href="contact.html">Me Contacter</a></li>
+                <li><a class="bouton bouton--petit" href="cv.html">Mon CV</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenu">
+        <div class="projet-retour"><a class="bouton" href="projets.html">Retour aux projets</a></div>
+
+        <section class="projet-hero" aria-labelledby="titre-projet">
+            <div>
+                <h1 id="titre-projet">Carte de visite Pyr Tech</h1>
+                <p class="projet-hero__type">Projet pro - Carte de visite</p>
+                <ul class="etiquettes" aria-label="Informations sur le projet">
+                    <li>2024 - 2025</li>
+                    <li>Krita - Canva</li>
+                    <li>Client</li>
+                </ul>
+            </div>
+            <img class="projet-hero__visuel"
+                src="img/projets/pyr-tech-carte-visite/projet-pyr-tech-carte-visite-couverture.jpg"
+                alt="Carte de visite de Pyr Tech avec son personnage ordinateur">
+        </section>
+
+        <section class="bande fond-clair projet-texte" aria-label="Contexte et objectifs">
+            <div>
+                <h2>Le projet</h2>
+                <p>Une carte blanche, et tout à inventer. Par connaissance, on m’a demandé de concevoir la carte de
+                    visite de Pyr Tech, une micro-entreprise. Il n’avait pas de logo, seulement quelques idées, et m’a
+                    laissé une grande liberté. C’est une de mes premières commandes, réalisée seul, au tout début de ma
+                    formation en MMI.</p>
+            </div>
+            <div>
+                <h2>Objectifs</h2>
+                <ul>
+                    <li>Une carte pratique, avec toutes les informations utiles</li>
+                    <li>Une esthétique soignée, qui plaise d’abord au client</li>
+                    <li>Une carte prête pour l’impression</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="bande" aria-labelledby="titre-visuels">
+            <h2 id="titre-visuels">Recto et verso</h2>
+            <p>Au centre, un personnage ordinateur que j’ai entièrement dessiné.</p>
+            <ul class="grille-visuels">
+                <li><img src="img/projets/pyr-tech-carte-visite/projet-pyr-tech-carte-visite-recto.jpg"
+                        alt="Recto de la carte de visite" loading="lazy"></li>
+                <li><img src="img/projets/pyr-tech-carte-visite/projet-pyr-tech-carte-visite-verso.jpg"
+                        alt="Verso de la carte de visite" loading="lazy"></li>
+            </ul>
+        </section>
+
+        <section class="bande fond-clair projet-suite" aria-labelledby="titre-demarche">
+            <h2 id="titre-demarche">Démarche</h2>
+            <ol class="etapes">
+                <li class="etape">
+                    <h3>Chercher</h3>
+                    <p>Recherche d’idées, puis plusieurs tentatives avant de trouver la bonne piste.</p>
+                </li>
+                <li class="etape">
+                    <h3>Dessiner</h3>
+                    <p>Le personnage ordinateur, dessiné sur Krita.</p>
+                </li>
+                <li class="etape">
+                    <h3>Mettre en page</h3>
+                    <p>Sur Canva : harmoniser le style et faire tenir toutes les informations.</p>
+                </li>
+                <li class="etape">
+                    <h3>Retravailler</h3>
+                    <p>Une dernière reprise avant la livraison du fichier.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="bande fond-clair projet-suite projet-details" aria-label="Résultats et bilan">
+            <div>
+                <h2>Résultat</h2>
+                <p>Une carte imprimée et appréciée du client. Je n’ai pas vu le résultat imprimé.</p>
+            </div>
+            <div>
+                <h2>Bilan</h2>
+                <p>J’ai appris à répondre aux attentes d’un client, à dessiner entièrement une mascotte en numérique et
+                    à concevoir une carte de visite à la fois jolie et pratique.</p>
+            </div>
+        </section>
+
+        <section class="bande fond-clair" aria-labelledby="titre-lies">
+            <h2 id="titre-lies">D’autres commandes</h2>
+            <ul class="cartes-liees">
+                <li><a class="carte-liee" href="projet-fete-de-mont.html">
+                        <img src="img/projets/fete-de-mont/projet-fete-de-mont-couverture.jpg" alt="" loading="lazy">
+                        <span class="carte-liee__titre">Affiches Fête de Mont</span>
+                        <span>Une fête de village, deux éditions <span aria-hidden="true">→</span></span>
+                    </a></li>
+                <li><a class="carte-liee" href="projet-vide-grenier.html">
+                        <img src="img/projets/vide-grenier/projet-vide-grenier-couverture.jpg" alt="" loading="lazy">
+                        <span class="carte-liee__titre">Kermesse et vide-greniers</span>
+                        <span>Les affiches de l’été 2026 <span aria-hidden="true">→</span></span>
+                    </a></li>
+            </ul>
+        </section>
+    </main>
+
+    <aside class="bandeau fond-clair" aria-label="Disponibilité">
+        <p class="bandeau__texte">Un stage, une alternance ? Parlons-en.</p>
+        <div class="bandeau__actions">
+            <a class="bouton bouton--petit" href="contact.html">Me Contacter</a>
+            <a class="bouton bouton--petit" href="cv.html">Mon CV</a>
+        </div>
+    </aside>
+
+    <footer class="footer">
+        <div class="footer__carte fond-clair">
+            <div class="footer__haut">
+                <img class="footer__logo" src="img/logo-site.svg" data-variante="img/logo-site-{palette}.svg" alt=""
+                    width="80" height="80">
+
+                <nav aria-label="Navigation du pied de page">
+                    <h2 class="footer__titre">Navigation</h2>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="projets.html">Mes Projets</a></li>
+                        <li><a href="contact.html">Me Contacter</a></li>
+                        <li><a href="cv.html">Mon CV</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h2 class="footer__titre">Contact</h2>
+                    <ul>
+                        <li>LinkedIn : <a href="https://www.linkedin.com/in/alexis-rault-mendes" target="_blank"
+                                rel="noopener">Alexis Rault--Mendes</a></li>
+                        <li>Instagram : <a href="https://www.instagram.com/imagin.brand/" target="_blank"
+                                rel="noopener">@imagin.brand</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bas">
+                <a href="mentions-legales.html">Mentions légales</a>
+
+                <div class="nuancier" role="group" aria-label="Changer la palette de couleurs du site">
+                    <button class="nuancier__pastille" type="button" data-palette="bleu" aria-pressed="true"
+                        aria-label="Palette bleue" title="Palette bleue"></button>
+                    <button class="nuancier__pastille" type="button" data-palette="avocado" aria-pressed="false"
+                        aria-label="Palette avocado" title="Palette avocado"></button>
+                    <button class="nuancier__pastille" type="button" data-palette="cookies" aria-pressed="false"
+                        aria-label="Palette rouge cookies" title="Palette rouge cookies"></button>
+                </div>
+
+                <a href="#haut">Retour en haut</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
