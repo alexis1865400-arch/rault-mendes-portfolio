@@ -1,5 +1,5 @@
 const zoomables = [...document.querySelectorAll(
-  ".grille-visuels img, .mosaique img, .projet-hero__visuel"
+  ".grille-visuels img, .mosaique img, .projet-hero__visuel, .charte--plan img, .defilement img"
 )];
 
 if (zoomables.length) {
